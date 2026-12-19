@@ -1,0 +1,11 @@
+{
+  "name": "PrintCost 3D",
+  "short_name": "PrintCost 3D",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1223",
+  "theme_color": "#10182d",
+  "icons": []
+}

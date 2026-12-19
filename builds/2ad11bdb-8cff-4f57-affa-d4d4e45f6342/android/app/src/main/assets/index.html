@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10182d"><meta name="description" content="ماشین حساب قیمت‌گذاری چاپ سه‌بعدی">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PrintCost 3D | محاسبه قیمت چاپ</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1223;--panel:#151f36;--panel2:#1d2b49;--line:#2a3a5b;--muted:#9aabc9;--cyan:#76e1e4;--text:#f4f7ff;--green:#8ce5b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#24466b 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,"Noto Sans Arabic",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#8af0e8,#3c8fb0);display:grid;place-items:center;color:#10203a;font-size:25px;font-weight:bold;box-shadow:0 8px 24px #4bd0d044}.brand h1{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);font-size:11px}.chip{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--cyan);font-size:11px}
+h2{font-size:15px;margin:0 0 14px}.card{background:linear-gradient(145deg,#192642,#121c32);border:1px solid #293b5c;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 14px 35px #0002}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#bdcbe1}.unit{font-size:10px;color:var(--muted);font-weight:normal}input{width:100%;background:#0d172b;border:1px solid #304365;border-radius:12px;padding:13px;color:white;font:inherit;font-size:15px;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #76e1e422}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.switch{display:flex;align-items:center;gap:10px;font-size:12px;color:#d9e5f7}.switch input{width:20px;height:20px;accent-color:#69d7dc}.profitline{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}.profitline input{width:110px;text-align:center}.btn{border:0;border-radius:14px;padding:15px 18px;font:inherit;font-weight:bold;cursor:pointer}.primary{width:100%;background:linear-gradient(100deg,#76e1e4,#8be5bc);color:#102039;margin-top:12px}.secondary{background:#263957;color:#dcecff}.result{background:linear-gradient(135deg,#183d58,#1b4c58);border:1px solid #367c85;border-radius:22px;padding:20px;margin:14px 0}.result .caption{font-size:12px;color:#b9e8e7}.price{font-size:clamp(25px,7vw,36px);font-weight:bold;color:#9cf2e7;margin:12px 0 4px;direction:rtl}.muted{color:var(--muted);font-size:11px}.breakdown{display:grid;gap:0}.line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff12;font-size:12px}.line:last-child{border:0}.line b{font-variant-numeric:tabular-nums}.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1}.tabs{display:flex;gap:8px;margin:18px 0}.tab{flex:1;padding:12px;border-radius:12px;background:#17243c;border:1px solid #2a3b5c;color:#b8c8e0;font:inherit;font-size:12px}.tab.active{background:#24465b;color:#9cf2e7;border-color:#438a91}.history-item{padding:13px 0;border-bottom:1px solid #ffffff14}.history-item:last-child{border:0}.empty{text-align:center;color:var(--muted);padding:22px;font-size:12px}.foot{text-align:center;color:#7185a6;font-size:10px;margin:22px 0}.hidden{display:none!important}
+@media(max-width:420px){.app{padding:16px 12px 32px}.card{padding:15px}.grid{gap:9px}.chip{display:none}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">3D</div><div><h1>PrintCost 3D</h1><div class="sub">ماشین‌حساب هوشمند قیمت چاپ سه‌بعدی</div></div></div><div class="chip">نسخه آفلاین</div></header>
+<nav class="tabs"><button class="tab active" id="calcTab">محاسبه قیمت</button><button class="tab" id="historyTab">تاریخچه سفارش‌ها</button></nav>
+<section id="calcView">
+<div class="card"><h2>اطلاعات چاپ</h2><div class="grid">
+<div class="field"><label>ساعت چاپ</label><input id="printH" type="number" min="0" step="1" value="5"></div>
+<div class="field"><label>دقیقه چاپ</label><input id="printM" type="number" min="0" max="59" step="1" value="30"></div>
+<div class="field"><label>وزن متریال <span class="unit">(گرم)</span></label><input id="weight" type="number" min="0" step="0.1" placeholder="مثلاً 250"></div>
+<div class="field"><label>قیمت متریال <span class="unit">(تومان/کیلوگرم)</span></label><input id="materialPrice" type="number" min="0" step="1000" placeholder="مثلاً 450000"></div>
+<div class="field"><label>زمان آماده‌سازی <span class="unit">(ساعت)</span></label><input id="prepH" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>دقیقه آماده‌سازی</label><input id="prepM" type="number" min="0" max="59" step="1" value="30"></div>
+</div></div>
+<div class="card"><h2>تنظیمات قیمت‌گذاری</h2><div class="row"><label class="switch"><input id="failure" type="checkbox" checked> احتساب ریسک خرابی چاپ (۱۰٪)</label><span class="unit">اختیاری</span></div>
+<div class="profitline"><label for="profit">سود موردنظر</label><div><input id="profit" type="number" min="0" step="1" value="60" aria-label="درصد سود"> <span class="unit">٪</span></div></div>
+<div class="muted">هزینه‌های ثابت: استهلاک ۶۵٬۰۰۰ تومان/ساعت · برق ۳۰ تومان/ساعت · آماده‌سازی ۱۰۰٬۰۰۰ تومان/ساعت</div>
+<button class="btn primary" id="calculate">محاسبه قیمت نهایی</button></div>
+<div id="result" class="hidden">
+<div class="result"><div class="caption">قیمت پیشنهادی فروش · با گرد کردن به نزدیک‌ترین هزار تومان</div><div class="price" id="finalPrice">—</div><div class="muted" id="profitCaption"></div><div class="actions"><button class="btn secondary" id="share">اشتراک‌گذاری</button><button class="btn secondary" id="save">ذخیره سفارش</button></div></div>
+<div class="card"><h2>ریز محاسبات</h2><div class="breakdown" id="details"></div></div></div>
+</section>
+<section id="historyView" class="hidden"><div class="card"><div class="row"><h2>سفارش‌های ذخیره‌شده</h2><button class="btn secondary" id="clearHistory" style="padding:8px 11px;font-size:11px">پاک‌کردن همه</button></div><div id="historyList" class="empty">هنوز سفارشی ذخیره نشده است.</div></div></section>
+<div class="foot">PrintCost 3D · محاسبات به‌صورت محلی روی دستگاه انجام می‌شود</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
+let last=null;
+function num(id){return Math.max(0,Number($(id).value)||0)}
+function calculate(){
+ const ph=num('printH'),pm=Math.min(59,num('printM')),lh=num('prepH'),lm=Math.min(59,num('prepM'));
+ const printHours=ph+pm/60,prepHours=lh+lm/60,weight=num('weight'),kg=num('materialPrice'),profit=num('profit');
+ const material=weight*kg/1000,depreciation=printHours*65000,electricity=printHours*30,labor=prepHours*100000;
+ const base=material+depreciation+electricity+labor,failure=$('failure').checked?base*.10:0,total=base+failure,profitAmount=total*profit/100,raw=total+profitAmount,final=Math.round(raw/1000)*1000;
+ last={printHours,prepHours,weight,kg,profit,material,depreciation,electricity,labor,failure,base,total,profitAmount,raw,final,failureOn:$('failure').checked};
+ $('finalPrice').textContent=money(final);$('profitCaption').textContent='هزینه تمام‌شده: '+money(total)+'  ·  سود: '+money(profitAmount);
+ const rows=[['هزینه متریال',material],['استهلاک دستگاه',depreciation],['برق',electricity],['بسته‌بندی و آماده‌سازی',labor],['ریسک خرابی',failure],['جمع هزینه‌ها',total],['سود ('+profit+'٪)',profitAmount],['قیمت قبل از گرد کردن',raw],['قیمت نهایی',final]];
+ $('details').innerHTML=rows.map((r,i)=>`<div class="line"><span>${r[0]}</span><b>${money(r[1])}</b></div>`).join('');
+ $('result').classList.remove('hidden');
+}
+function report(x){return `PrintCost 3D | گزارش قیمت چاپ\nمدت چاپ: ${x.printHours.toFixed(2)} ساعت\nوزن متریال: ${x.weight} گرم\nقیمت هر کیلو: ${money(x.kg)}\nهزینه متریال: ${money(x.material)}\nاستهلاک: ${money(x.depreciation)}\nبرق: ${money(x.electricity)}\nآماده‌سازی: ${money(x.labor)}\nریسک خرابی: ${money(x.failure)}\nهزینه تمام‌شده: ${money(x.total)}\nسود ${x.profit}٪: ${money(x.profitAmount)}\nقیمت فروش نهایی: ${money(x.final)}`}
+$('calculate').onclick=calculate;
+$('share').onclick=async()=>{if(!last)return;const t=report(last);if(window.AndroidBridge){window.AndroidBridge.shareText(t)}else if(navigator.share){try{await navigator.share({title:'قیمت چاپ سه‌بعدی',text:t})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(t);alert('گزارش کپی شد.')}};
+function getHistory(){try{return JSON.parse(localStorage.getItem('pc3d-history')||'[]')}catch(e){return []}}
+$('save').onclick=()=>{if(!last)return;let h=getHistory();h.unshift({...last,date:new Date().toISOString()});localStorage.setItem('pc3d-history',JSON.stringify(h.slice(0,100)));alert('سفارش ذخیره شد.');renderHistory()};
+function renderHistory(){let h=getHistory(),el=$('historyList');if(!h.length){el.className='empty';el.textContent='هنوز سفارشی ذخیره نشده است.';return}el.className='';el.innerHTML=h.map((x,i)=>`<div class="history-item"><div class="row"><b>${money(x.final)}</b><span class="muted">${new Date(x.date).toLocaleDateString('fa-IR')}</span></div><div class="muted">چاپ ${x.printHours.toFixed(2)} ساعت · ${x.weight} گرم · سود ${x.profit}٪</div><button class="btn secondary" data-share="${i}" style="margin-top:8px;padding:7px 10px;font-size:11px">اشتراک گزارش</button></div>`).join('');el.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{let x=h[+b.dataset.share],t=report(x);if(window.AndroidBridge)window.AndroidBridge.shareText(t);else if(navigator.share)navigator.share({title:'گزارش چاپ',text:t});else navigator.clipboard?.writeText(t)});}
+$('clearHistory').onclick=()=>{if(confirm('تمام سفارش‌های ذخیره‌شده پاک شوند؟')){localStorage.removeItem('pc3d-history');renderHistory()}};
+function tab(which){$('calcView').classList.toggle('hidden',which!=='calc');$('historyView').classList.toggle('hidden',which!=='history');$('calcTab').classList.toggle('active',which==='calc');$('historyTab').classList.toggle('active',which==='history');if(which==='history')renderHistory()}
+$('calcTab').onclick=()=>tab('calc');$('historyTab').onclick=()=>tab('history');
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+calculate();
+</script></body></html>
